@@ -1,0 +1,91 @@
+:root {
+  --color-bg: #ffffff;
+  --color-text: #212121;
+  --color-primary: #00e676; /* Green Accent */
+  --color-secondary: #00b0ff; /* Skyblue Interactive */
+  --color-warning: #ffea00; /* Yellow Highlight */
+  --color-surface: #f5f5f5;
+
+  /* Neumorphism */
+  --neu-bg: #e0e5ec;
+  --neu-shadow-light: #ffffff;
+  --neu-shadow-dark: #a3b1c6;
+  --neu-depth: 9px 9px 16px var(--neu-shadow-dark), -9px -9px 16px var(--neu-shadow-light);
+  --neu-pressed: inset 6px 6px 10px 0 var(--neu-shadow-dark), inset -6px -6px 10px 0 var(--neu-shadow-light);
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.2);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.3);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  --glass-blur: blur(12px);
+
+  /* Neobrutalism */
+  --brutal-border: 3px solid #000000;
+  --brutal-shadow: 5px 5px 0px #000000;
+  
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+body.dark-mode {
+  --color-bg: #1e1e1e; /* Charcoal */
+  --color-text: #ffffff;
+  --color-surface: #2d2d2d;
+  --neu-bg: #2d2d2d;
+  --neu-shadow-light: #3d3d3d;
+  --neu-shadow-dark: #1e1e1e;
+  
+  --glass-bg: rgba(0, 0, 0, 0.3);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+  
+  --brutal-border: 3px solid #ffffff;
+  --brutal-shadow: 5px 5px 0px #ffffff;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Global Utility Classes */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 16px;
+}
+
+.neu-button {
+  background: var(--neu-bg);
+  box-shadow: var(--neu-depth);
+  border-radius: 50px;
+  border: none;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.neu-button:active {
+  box-shadow: var(--neu-pressed);
+}
+
+.brutal-btn {
+  background-color: var(--color-primary);
+  border: var(--brutal-border);
+  box-shadow: var(--brutal-shadow);
+  font-weight: 900;
+  text-transform: uppercase;
+  transition: transform 0.1s;
+}
+
+.brutal-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0px currentColor;
+}
